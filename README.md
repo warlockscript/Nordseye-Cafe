@@ -6,7 +6,7 @@ prints, and tells you at the end of the day what you earned.
 
 ![Terminals: every PC at a glance](screenshots/counter-terminals.webp)
 
-**[⬇ Download Nordseye 1.1.4](https://nordseye.alphabellsystems.com/#download)** &nbsp;·&nbsp;
+**[⬇ Download Nordseye 1.1.5](https://nordseye.alphabellsystems.com/#download)** &nbsp;·&nbsp;
 **[Website](https://nordseye.alphabellsystems.com/)**
 
 ---
@@ -85,9 +85,9 @@ Download the files for your system from the
 
 | System | File | How |
 |---|---|---|
-| Windows | `Nordseye-Setup-1.1.4.exe` | Run it and choose **Counter PC** |
-| Ubuntu / Debian | `nordseye-server_1.1.4_all.deb` | `sudo apt install ./nordseye-server_1.1.4_all.deb` |
-| Fedora | `nordseye-server-1.1.4-1.noarch.rpm` | `sudo dnf install ./nordseye-server-1.1.4-1.noarch.rpm` |
+| Windows | `Nordseye-Setup-1.1.5.exe` | Run it and choose **Counter PC** |
+| Ubuntu / Debian | `nordseye-server_1.1.5_all.deb` | `sudo apt install ./nordseye-server_1.1.5_all.deb` |
+| Fedora | `nordseye-server-1.1.5-1.noarch.rpm` | `sudo dnf install ./nordseye-server-1.1.5-1.noarch.rpm` |
 
 Then open the dashboard: **http://localhost:8766/**. From another device,
 use `http://<server IP>:8766/`.
@@ -96,9 +96,9 @@ use `http://<server IP>:8766/`.
 
 | System | File | How |
 |---|---|---|
-| Windows | `Nordseye-Setup-1.1.4.exe` (the same file) | Run it, choose **Customer PC**, enter the server's IP and a name like `PC 01` |
-| Ubuntu / Debian | `nordseye-agent_1.1.4_all.deb` | `sudo apt install ./nordseye-agent_1.1.4_all.deb` then `sudo nordseye-agent-setup --server <server IP> --name "PC 01"` |
-| Fedora | `nordseye-agent-1.1.4-1.noarch.rpm` | `sudo dnf install ./nordseye-agent-1.1.4-1.noarch.rpm` then `sudo nordseye-agent-setup --server <server IP> --name "PC 01"` |
+| Windows | `Nordseye-Setup-1.1.5.exe` (the same file) | Run it, choose **Customer PC**, enter the server's IP and a name like `PC 01` |
+| Ubuntu / Debian | `nordseye-agent_1.1.5_all.deb` | `sudo apt install ./nordseye-agent_1.1.5_all.deb` then `sudo nordseye-agent-setup --server <server IP> --name "PC 01"` |
+| Fedora | `nordseye-agent-1.1.5-1.noarch.rpm` | `sudo dnf install ./nordseye-agent-1.1.5-1.noarch.rpm` then `sudo nordseye-agent-setup --server <server IP> --name "PC 01"` |
 
 Sign out and back in (or reboot). The PC shows the lock screen and appears on
 the dashboard.
@@ -134,9 +134,15 @@ yet code-signed: click **More info → Run anyway**.
   `C:\ProgramData\Nordseye\Server` (Linux: `/var/lib/nordseye`). Back that
   folder up.
 
+## What changed in 1.1.5
+
+- **The Windows installer finishes cleanly.** With "Open the dashboard" ticked on
+  its last page, a reinstall could end in "Internal error: CallSpawnServer"
+  instead of opening the browser.
+
 ## What changed in 1.1.4
 
-- **One Windows installer**, `Nordseye-Setup-1.1.4.exe`: it asks whether this
+- **One Windows installer**, `Nordseye-Setup.exe`: it asks whether this
   is the counter PC or a customer PC and sets up the rest.
 - **Nothing else to install on Windows.** Python is no longer needed.
 - Installs over the earlier zip-based version in place; the data is kept.
