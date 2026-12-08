@@ -6,7 +6,7 @@ prints, and tells you at the end of the day what you earned.
 
 ![Terminals: every PC at a glance](screenshots/counter-terminals.webp)
 
-**[⬇ Download Nordseye 1.1.3](https://nordseye.alphabellsystems.com/#download)** &nbsp;·&nbsp;
+**[⬇ Download Nordseye 1.1.4](https://nordseye.alphabellsystems.com/#download)** &nbsp;·&nbsp;
 **[Website](https://nordseye.alphabellsystems.com/)**
 
 ---
@@ -70,10 +70,8 @@ The session bar, and the panel it opens into:
 - One **server PC** at the counter, and the **customer PCs**, all on the same
   network (same router or switch).
 - **Windows 10/11**, or **Linux**: Ubuntu 22.04+, Debian 12+, Fedora.
-- **Windows only:** Python 3.10 or newer from
-  [python.org](https://www.python.org/downloads/windows/). In the installer,
-  tick **"Install for all users"**, **"Add python.exe to PATH"** and
-  **"tcl/tk and IDLE"**. On Linux, the packages install everything they need.
+- Nothing else: the Windows installer brings everything it needs, and the
+  Linux packages pull in what they need.
 
 ---
 
@@ -87,9 +85,9 @@ Download the files for your system from the
 
 | System | File | How |
 |---|---|---|
-| Windows | `nordseye-server-1.1.3-windows.zip` | Unzip, double-click **`install-server.bat`** |
-| Ubuntu / Debian | `nordseye-server_1.1.3_all.deb` | `sudo apt install ./nordseye-server_1.1.3_all.deb` |
-| Fedora | `nordseye-server-1.1.3-1.noarch.rpm` | `sudo dnf install ./nordseye-server-1.1.3-1.noarch.rpm` |
+| Windows | `Nordseye-Setup-1.1.4.exe` | Run it and choose **Counter PC** |
+| Ubuntu / Debian | `nordseye-server_1.1.4_all.deb` | `sudo apt install ./nordseye-server_1.1.4_all.deb` |
+| Fedora | `nordseye-server-1.1.4-1.noarch.rpm` | `sudo dnf install ./nordseye-server-1.1.4-1.noarch.rpm` |
 
 Then open the dashboard: **http://localhost:8766/**. From another device,
 use `http://<server IP>:8766/`.
@@ -98,14 +96,17 @@ use `http://<server IP>:8766/`.
 
 | System | File | How |
 |---|---|---|
-| Windows | `nordseye-agent-1.1.3-windows.zip` | Unzip, double-click **`install-agent.bat`**, enter the server's IP and a name like `PC 01` |
-| Ubuntu / Debian | `nordseye-agent_1.1.3_all.deb` | `sudo apt install ./nordseye-agent_1.1.3_all.deb` then `sudo nordseye-agent-setup --server <server IP> --name "PC 01"` |
-| Fedora | `nordseye-agent-1.1.3-1.noarch.rpm` | `sudo dnf install ./nordseye-agent-1.1.3-1.noarch.rpm` then `sudo nordseye-agent-setup --server <server IP> --name "PC 01"` |
+| Windows | `Nordseye-Setup-1.1.4.exe` (the same file) | Run it, choose **Customer PC**, enter the server's IP and a name like `PC 01` |
+| Ubuntu / Debian | `nordseye-agent_1.1.4_all.deb` | `sudo apt install ./nordseye-agent_1.1.4_all.deb` then `sudo nordseye-agent-setup --server <server IP> --name "PC 01"` |
+| Fedora | `nordseye-agent-1.1.4-1.noarch.rpm` | `sudo dnf install ./nordseye-agent-1.1.4-1.noarch.rpm` then `sudo nordseye-agent-setup --server <server IP> --name "PC 01"` |
 
 Sign out and back in (or reboot). The PC shows the lock screen and appears on
 the dashboard.
 
 **Upgrading:** install the new version over the old one. Your data is kept.
+
+**Windows may say "Windows protected your PC"**, because the installer is not
+yet code-signed: click **More info → Run anyway**.
 
 ---
 
@@ -128,10 +129,17 @@ the dashboard.
   `sudo firewall-cmd --permanent --add-service=nordseye && sudo firewall-cmd --reload`.
 - **Customer PCs:** use a standard (non-admin) Windows/Linux account that
   signs in automatically.
-- **Windows server:** `stop-server.bat` / `start-server.bat` (in the folder
-  you unzipped) stop and start it; it also starts by itself at every boot. Your data is kept in
+- **Windows server:** Start menu → Nordseye → **Stop / Start Nordseye Server**;
+  it also starts by itself at every boot. Your data is kept in
   `C:\ProgramData\Nordseye\Server` (Linux: `/var/lib/nordseye`). Back that
   folder up.
+
+## What changed in 1.1.4
+
+- **One Windows installer**, `Nordseye-Setup-1.1.4.exe`: it asks whether this
+  is the counter PC or a customer PC and sets up the rest.
+- **Nothing else to install on Windows.** Python is no longer needed.
+- Installs over the earlier zip-based version in place; the data is kept.
 
 ## What changed in 1.1.3
 
