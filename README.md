@@ -4,9 +4,10 @@ Run your internet cafe from one screen. Nordseye locks every customer PC
 until a session is started, times and bills it, sells your snacks and
 prints, and tells you at the end of the day what you earned.
 
-![Terminals: every PC at a glance](screenshots/terminals.png)
+![Terminals: every PC at a glance](screenshots/counter-terminals.webp)
 
-**[⬇ Download the latest release](../../releases/latest)**
+**[⬇ Download Nordseye 1.1.3](https://nordseye.alphabellsystems.com/#download)** &nbsp;·&nbsp;
+**[Website](https://nordseye.alphabellsystems.com/)**
 
 ---
 
@@ -22,8 +23,9 @@ prints, and tells you at the end of the day what you earned.
 - **Message one PC, or all of them.**
 
 **For the customer PC**
-- A **lock screen** until the counter starts a session; it shows the time left
-  and the amount owed while they play.
+- A **lock screen** until a session starts: the counter starts it, or the
+  customer types a ticket code or signs in as a member.
+- The **time left and the amount owed** stay on screen in a small bar at the top.
 - Locks again by itself when time runs out or the session ends, and shows a receipt.
 - Pausing locks the PC; the counter resumes it.
 
@@ -40,10 +42,26 @@ prints, and tells you at the end of the day what you earned.
   something stops or freezes. Running sessions carry on after a restart or power cut.
 - Windows and Linux, mixed freely: a Windows server with Linux customer PCs is fine.
 
+### The counter
+
 | | |
 |---|---|
-| ![Session detail](screenshots/session.png) | ![Cashing](screenshots/cashing.png) |
-| ![Reports](screenshots/reports.png) | ![Sign in](screenshots/login.png) |
+| ![Cashing: a bill with a discount, cash received and change](screenshots/counter-cashing.webp) | ![One PC's session: time remaining and amount owed](screenshots/counter-session.webp) |
+| ![Reports: revenue by hour, totals, expenses and profit](screenshots/counter-reports.webp) | ![Tickets: prepaid codes printed at the counter](screenshots/counter-tickets.webp) |
+
+### A customer PC
+
+| | |
+|---|---|
+| ![The lock screen: ticket code or member login](screenshots/pc-lock.webp) | ![The receipt shown when a session ends](screenshots/pc-receipt.webp) |
+
+The session bar, and the panel it opens into:
+
+![Session bar: time left, clock and amount owed](screenshots/pc-bar.png)
+
+![Session panel: amount owed, time remaining, Pause and End Session](screenshots/pc-overlay.png)
+
+<sub>Screenshots show an invented cafe; names and figures are examples.</sub>
 
 ---
 
@@ -62,15 +80,16 @@ prints, and tells you at the end of the day what you earned.
 ## Install
 
 Download the files for your system from the
-**[latest release](../../releases/latest)**.
+**[website's download section](https://nordseye.alphabellsystems.com/#download)**
+(each file can be checked against its `SHA256SUMS.txt`).
 
 ### 1. The server (counter PC)
 
 | System | File | How |
 |---|---|---|
-| Windows | `nordseye-server-<version>-windows.zip` | Unzip, double-click **`install-server.bat`** |
-| Ubuntu / Debian | `nordseye-server_<version>_all.deb` | `sudo apt install ./nordseye-server_<version>_all.deb` |
-| Fedora | `nordseye-server-<version>-1.noarch.rpm` | `sudo dnf install ./nordseye-server-<version>-1.noarch.rpm` |
+| Windows | `nordseye-server-1.1.3-windows.zip` | Unzip, double-click **`install-server.bat`** |
+| Ubuntu / Debian | `nordseye-server_1.1.3_all.deb` | `sudo apt install ./nordseye-server_1.1.3_all.deb` |
+| Fedora | `nordseye-server-1.1.3-1.noarch.rpm` | `sudo dnf install ./nordseye-server-1.1.3-1.noarch.rpm` |
 
 Then open the dashboard: **http://localhost:8766/**. From another device,
 use `http://<server IP>:8766/`.
@@ -79,12 +98,14 @@ use `http://<server IP>:8766/`.
 
 | System | File | How |
 |---|---|---|
-| Windows | `nordseye-agent-<version>-windows.zip` | Unzip, double-click **`install-agent.bat`**, enter the server's IP and a name like `PC 01` |
-| Ubuntu / Debian | `nordseye-agent_<version>_all.deb` | `sudo apt install ./nordseye-agent_<version>_all.deb` then `sudo nordseye-agent-setup --server <server IP> --name "PC 01"` |
-| Fedora | `nordseye-agent-<version>-1.noarch.rpm` | `sudo dnf install ./nordseye-agent-<version>-1.noarch.rpm` then `sudo nordseye-agent-setup --server <server IP> --name "PC 01"` |
+| Windows | `nordseye-agent-1.1.3-windows.zip` | Unzip, double-click **`install-agent.bat`**, enter the server's IP and a name like `PC 01` |
+| Ubuntu / Debian | `nordseye-agent_1.1.3_all.deb` | `sudo apt install ./nordseye-agent_1.1.3_all.deb` then `sudo nordseye-agent-setup --server <server IP> --name "PC 01"` |
+| Fedora | `nordseye-agent-1.1.3-1.noarch.rpm` | `sudo dnf install ./nordseye-agent-1.1.3-1.noarch.rpm` then `sudo nordseye-agent-setup --server <server IP> --name "PC 01"` |
 
 Sign out and back in (or reboot). The PC shows the lock screen and appears on
 the dashboard.
+
+**Upgrading:** install the new version over the old one. Your data is kept.
 
 ---
 
@@ -111,6 +132,13 @@ the dashboard.
   you unzipped) stop and start it; it also starts by itself at every boot. Your data is kept in
   `C:\ProgramData\Nordseye\Server` (Linux: `/var/lib/nordseye`). Back that
   folder up.
+
+## What changed in 1.1.3
+
+- **Linux customer PCs:** the pause and timer symbols drew as empty boxes,
+  because the usual Linux fonts don't carry them. Fixed.
+- **The session bar shows the amount owed.** It was too narrow, so the amount
+  only appeared once the customer opened the panel.
 
 ---
 
